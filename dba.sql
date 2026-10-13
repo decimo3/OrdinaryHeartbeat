@@ -3,6 +3,11 @@ CREATE TABLE IF NOT EXISTS heartbeat (
     created_at TIMESTAMP NOT NULL,
     created_by VARCHAR(30) NOT NULL,
     creator_ip VARCHAR(30) NOT NULL,
-    creator_ver VARCHAR(10) NOT NULL
+    creator_ver VARCHAR(10) NOT NULL,
+    is_valid BOOLEAN NOT NULL DEFAULT FALSE,
+    is_start BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+ALTER TABLE heartbeat ADD COLUMN "is_valid" BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE heartbeat ADD COLUMN "is_start" BOOLEAN NOT NULL DEFAULT TRUE;
