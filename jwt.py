@@ -9,3 +9,5 @@ class Heartbeat:
     created_by: str
     creator_ip: str
     creator_ver: str
+    is_start: bool = True
+    is_valid: bool = False
