@@ -34,12 +34,17 @@ def register():
         created_at=json_data['created_at'],
         created_by=json_data['created_by'],
         creator_ver=json_data['creator_ver'],
+        is_start=json_data.get('is_start', True)
     )
     with Database() as database:
         tolerance = datetime.now() + timedelta(minutes=-1)
-        heartbeats = database.retrieve_heartbeat(request.remote_addr)
-        if not heartbeats or heartbeats[0].created_at < tolerance:
-            database.register_heartbeat(heartbeat)
+        heartbeats = database.retrieve_heartbeat(
+                request.remote_addr, json_data['created_by'])
+        heartbeat.is_valid = (
+            not heartbeats or
+            heartbeats[0].created_at < tolerance)
+        database.register_heartbeat(heartbeat)
+    app.logger.info(heartbeat)
     return 'OK', 201
 
 @app.errorhandler(Exception)
