@@ -37,12 +37,6 @@ def register():
         is_start=json_data.get('is_start', True)
     )
     with Database() as database:
-        tolerance = datetime.now() + timedelta(minutes=-1)
-        heartbeats = database.retrieve_heartbeat(
-                request.remote_addr, json_data['created_by'])
-        heartbeat.is_valid = (
-            not heartbeats or
-            heartbeats[0].created_at < tolerance)
         database.register_heartbeat(heartbeat)
     app.logger.info(heartbeat)
     return 'OK', 201

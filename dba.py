@@ -59,8 +59,8 @@ class Database:
     def register_heartbeat(self, data: Heartbeat) -> None:
         ''' Function to register one heartbeat data to database '''
         with self.connection.cursor() as cursor:
-            sql = 'INSERT INTO heartbeat (created_at, created_by, creator_ip, creator_ver, is_valid, is_start) VALUES (?, ?, ?, ?, ?, ?)'
-            cursor.execute(sql, (data.created_at, data.created_by, data.creator_ip, data.creator_ver, data.is_valid, data.is_start))
+            sql = 'INSERT INTO heartbeat (created_at, created_by, creator_ip, creator_ver, is_start) VALUES (?, ?, ?, ?, ?)'
+            cursor.execute(sql, (data.created_at, data.created_by, data.creator_ip, data.creator_ver, data.is_start))
 
     def __enter__(self):
         return self
