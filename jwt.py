@@ -11,3 +11,4 @@ class Heartbeat:
     creator_ver: str
     is_start: bool = True
     is_valid: bool = False
+    is_checked: bool = False
