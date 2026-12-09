@@ -88,7 +88,6 @@ def heartbeat_validate() -> None:
 
     middle_time = time.time()
     logger.info('⏳ Aplicando atualizações no banco de dados...')
-    raise NotImplementedError()
     heartbeat_apply(updates)
     logger.info('📝 %d registros atualizados com sucesso!', len(updates))
 
