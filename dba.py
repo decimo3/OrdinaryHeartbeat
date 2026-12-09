@@ -3,6 +3,8 @@ import os
 from pyodbc import Connection, connect
 from jwt import Heartbeat
 
+MAX_RESULTS_PER_PAGE=1000
+
 class Database:
     ''' Class to manage database access lifecycle '''
     connection: Connection
@@ -25,22 +27,15 @@ class Database:
         )
         self.connection.autocommit = True
 
-    def retrieve_heartbeat(self, ip: str = '', id: str = '') -> list[Heartbeat]:
+    def retrieve_heartbeat(self, page: int = 0) -> list[Heartbeat]:
         ''' Function to retrieve all heartbeat data from database '''
+        offset = page * MAX_RESULTS_PER_PAGE
         heartbeats: list[Heartbeat] = []
         with self.connection.cursor() as cursor:
-            sql = 'SELECT identifier, created_at, created_by, creator_ip, creator_ver, is_valid, is_start FROM heartbeat '
-            sql += ' WHERE ' if ip or id else ''
-            sql += ' creator_ip = ? ' if ip else ''
-            sql += ' AND ' if ip and id else ''
-            sql += ' created_by = ? ' if id else ''
-            sql += ' ORDER BY identifier DESC LIMIT 1000'
-            cursor.execute(sql, (
-                (ip,id,) if ip and id else
-                (ip,) if ip else
-                (id,) if id else
-                ()
-            ))
+            sql = 'SELECT identifier, created_at, created_by, creator_ip,'
+            sql += 'creator_ver, is_valid, is_start, is_checked FROM heartbeat '
+            sql += ' ORDER BY identifier DESC LIMIT ? OFFSET ?'
+            cursor.execute(sql, (MAX_RESULTS_PER_PAGE, offset, ))
             while True:
                 row = cursor.fetchone()
                 if row is None:
@@ -53,6 +48,7 @@ class Database:
                     creator_ver=row[4],
                     is_valid=row[5],
                     is_start=row[6],
+                    is_checked=row[7],
                 ))
         return heartbeats
 
