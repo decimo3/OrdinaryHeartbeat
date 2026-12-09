@@ -1,6 +1,6 @@
 ''' Module to handle to database access for insert and retrieve data '''
 import os
-from pyodbc import Connection, connect
+from pyodbc import Connection, connect, ProgrammingError
 from jwt import Heartbeat
 
 MAX_RESULTS_PER_PAGE=1000
@@ -65,4 +65,7 @@ class Database:
     def __enter__(self):
         return self
     def __exit__(self, exc_type, exc, tb):
-        self.connection.close()
+        try:
+            self.connection.close()
+        except ProgrammingError:
+            pass
