@@ -27,9 +27,13 @@ class Database:
         )
         self.connection.autocommit = True
 
-    def retrieve_heartbeat(self, page: int = 0) -> list[Heartbeat]:
+    def retrieve_heartbeat(self, page: int = 1) -> list[Heartbeat]:
         ''' Function to retrieve all heartbeat data from database '''
-        offset = page * MAX_RESULTS_PER_PAGE
+        if not isinstance(page, int):
+            raise TypeError('A página deve ser um inteiro!')
+        if page < 1:
+            raise ValueError('A página selecionada é inválida!')
+        offset = page - 1 * MAX_RESULTS_PER_PAGE
         heartbeats: list[Heartbeat] = []
         with self.connection.cursor() as cursor:
             sql = 'SELECT identifier, created_at, created_by, creator_ip,'
