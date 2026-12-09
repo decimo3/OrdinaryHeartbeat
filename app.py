@@ -1,9 +1,9 @@
 ''' Script to register heartbeat log from applications, worksheets and dashboards '''
 import logging
-from datetime import datetime, timedelta
 from flask import Flask, request
 from dba import Database
 from jwt import Heartbeat
+from chk import heartbeat_validate
 
 app = Flask(__name__)
 
@@ -15,6 +15,7 @@ logging.basicConfig(
 
 @app.get('/')
 def retrieve():
+    heartbeat_validate()
     with Database() as database:
         return database.retrieve_heartbeat()
 
