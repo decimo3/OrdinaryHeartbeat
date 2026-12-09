@@ -16,8 +16,9 @@ logging.basicConfig(
 @app.get('/')
 def retrieve():
     heartbeat_validate()
+    page = request.args.get('page', default = 1, type = int)
     with Database() as database:
-        return database.retrieve_heartbeat()
+        return database.retrieve_heartbeat(page)
 
 @app.post('/')
 def register():
