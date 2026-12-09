@@ -3,7 +3,6 @@ import logging
 from flask import Flask, request
 from dba import Database
 from jwt import Heartbeat
-from chk import heartbeat_validate
 
 app = Flask(__name__)
 
@@ -15,7 +14,6 @@ logging.basicConfig(
 
 @app.get('/')
 def retrieve():
-    heartbeat_validate()
     page = request.args.get('page', default = 1, type = int)
     with Database() as database:
         return database.retrieve_heartbeat(page)
