@@ -59,7 +59,7 @@ def heartbeat_check() -> list:
 
 def heartbeat_apply(updates: list) -> None:
     ''' Function to apply heartbeat updates '''
-    sql = 'UPDATE heartbeat SET is_valid = %s, is_checked = TRUE WHERE identifier = %s'
+    sql = 'UPDATE heartbeat SET is_valid = ?, is_checked = TRUE WHERE identifier = ?'
     with Database() as database:
         conn = database.connection
         cursor = conn.cursor()
