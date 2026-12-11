@@ -33,7 +33,7 @@ class Database:
             raise TypeError('A página deve ser um inteiro!')
         if page < 1:
             raise ValueError('A página selecionada é inválida!')
-        offset = page - 1 * MAX_RESULTS_PER_PAGE
+        offset = (page - 1) * MAX_RESULTS_PER_PAGE
         heartbeats: list[Heartbeat] = []
         with self.connection.cursor() as cursor:
             sql = 'SELECT identifier, created_at, created_by, creator_ip,'
